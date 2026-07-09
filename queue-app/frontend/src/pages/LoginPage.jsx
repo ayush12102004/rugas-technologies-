@@ -25,41 +25,41 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <form onSubmit={handleSubmit} className="bg-white shadow-md rounded-lg p-8 w-full max-w-sm">
-        <h1 className="text-2xl font-semibold mb-6">Manager Login</h1>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <form onSubmit={handleSubmit} className="bg-white shadow-md border border-gray-200 rounded-none p-8 w-full max-w-sm">
+        <h1 className="text-2xl font-bold text-gray-900 mb-6 text-center">Manager Login</h1>
 
         {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
 
-        <label className="block text-sm font-medium mb-1">Email</label>
+        <label className="block text-sm font-semibold text-gray-700 mb-1">Email</label>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full border rounded px-3 py-2 mb-4"
+          className="w-full border border-gray-300 rounded-none px-3 py-2 mb-4 focus:ring-1 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all duration-200 text-sm"
           required
         />
 
-        <label className="block text-sm font-medium mb-1">Password</label>
+        <label className="block text-sm font-semibold text-gray-700 mb-1">Password</label>
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full border rounded px-3 py-2 mb-6"
+          className="w-full border border-gray-300 rounded-none px-3 py-2 mb-6 focus:ring-1 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all duration-200 text-sm"
           required
         />
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white rounded py-2 font-medium disabled:opacity-50"
+          className="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white rounded-none py-2 font-medium transition-colors duration-200 disabled:opacity-50 text-sm"
         >
           {loading ? "Logging in..." : "Login"}
         </button>
 
-        <p className="text-sm text-center mt-4">
+        <p className="text-sm text-center text-gray-500 mt-4">
           No account?{" "}
-          <Link to="/register" className="text-blue-600">
+          <Link to="/register" className="text-blue-600 hover:underline hover:text-blue-700 transition-colors font-medium">
             Register
           </Link>
         </p>

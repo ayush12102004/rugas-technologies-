@@ -6,10 +6,19 @@ import QueuesPage from "./pages/QueuesPage";
 import QueueDetailPage from "./pages/QueueDetailPage";
 import DashboardPage from "./pages/DashboardPage";
 
+import Navbar from "./components/Navbar";
+
 function ProtectedRoute({ children }) {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
-  return children;
+  return (
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <Navbar />
+      <main className="flex-1 w-full">
+        {children}
+      </main>
+    </div>
+  );
 }
 
 function AppRoutes() {

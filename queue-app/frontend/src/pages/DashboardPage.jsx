@@ -22,12 +22,12 @@ export default function DashboardPage() {
   if (loading) return <p className="p-6 text-gray-500">Loading analytics...</p>;
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <Link to={`/queues/${id}`} className="text-sm text-blue-600">
+    <div className="max-w-3xl mx-auto p-6 bg-gray-50 min-h-screen">
+      <Link to={`/queues/${id}`} className="text-sm text-blue-600 hover:text-blue-700 transition-colors font-medium">
         ← Back to Queue
       </Link>
 
-      <h1 className="text-2xl font-bold mt-2 mb-6">Queue Analytics</h1>
+      <h1 className="text-2xl font-bold text-gray-900 mt-2 mb-6">Queue Analytics</h1>
 
       <div className="space-y-6">
         <WaitTimeChart {...analytics} />

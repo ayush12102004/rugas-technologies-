@@ -6,13 +6,13 @@ export default function QueueLengthChart({ dailyJoins }) {
   }
 
   return (
-    <div className="bg-white border rounded-lg p-4">
-      <h3 className="font-semibold mb-4">Tokens Joined Per Day (last 14 days)</h3>
+    <div className="bg-white border border-gray-200 rounded-none p-4 shadow-sm hover:shadow-md transition-shadow duration-200">
+      <h3 className="font-semibold text-gray-900 mb-4">Tokens Joined Per Day (last 14 days)</h3>
       <ResponsiveContainer width="100%" height={260}>
         <LineChart data={dailyJoins}>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="date" fontSize={12} />
-          <YAxis allowDecimals={false} fontSize={12} />
+          <XAxis dataKey="date" fontSize={12} stroke="#6b7280" />
+          <YAxis allowDecimals={false} fontSize={12} stroke="#6b7280" />
           <Tooltip />
           <Line type="monotone" dataKey="count" stroke="#2563eb" strokeWidth={2} />
         </LineChart>

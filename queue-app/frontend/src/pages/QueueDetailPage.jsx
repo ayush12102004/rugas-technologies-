@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import api from "../api/client";
 import TokenRow from "../components/TokenRow";
 import AddTokenForm from "../components/AddTokenForm";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function QueueDetailPage() {
   const { id } = useParams();
@@ -46,13 +47,13 @@ export default function QueueDetailPage() {
 
   return (
     <div className="max-w-2xl mx-auto p-6">
-      <Link to="/" className="text-sm text-blue-600">
+      <Link to="/" className="text-sm text-blue-600 hover:text-blue-700 transition-colors">
         ← Back to Queues
       </Link>
 
       <div className="flex justify-between items-center mt-2 mb-6">
-        <h1 className="text-2xl font-bold">{queue.name}</h1>
-        <Link to={`/queues/${id}/dashboard`} className="text-sm text-blue-600">
+        <h1 className="text-2xl font-bold text-gray-900">{queue.name}</h1>
+        <Link to={`/queues/${id}/dashboard`} className="text-sm text-blue-600 hover:text-blue-700 transition-colors">
           View Dashboard →
         </Link>
       </div>
@@ -62,20 +63,22 @@ export default function QueueDetailPage() {
       {tokens.length === 0 ? (
         <p className="text-gray-500">No one is waiting in this queue.</p>
       ) : (
-        <div className="space-y-2">
-          {tokens.map((token, index) => (
-            <TokenRow
-              key={token._id}
-              token={token}
-              position={index + 1}
-              isFirst={index === 0}
-              isLast={index === tokens.length - 1}
-              onMove={handleMove}
-              onServe={handleServe}
-              onCancel={handleCancel}
-            />
-          ))}
-        </div>
+        <motion.div layout className="space-y-2">
+          <AnimatePresence initial={false}>
+            {tokens.map((token, index) => (
+              <TokenRow
+                key={token._id}
+                token={token}
+                position={index + 1}
+                isFirst={index === 0}
+                isLast={index === tokens.length - 1}
+                onMove={handleMove}
+                onServe={handleServe}
+                onCancel={handleCancel}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       )}
     </div>
   );

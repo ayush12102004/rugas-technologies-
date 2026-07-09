@@ -23,6 +23,18 @@ export function AuthProvider({ children }) {
     setUser(data.user);
   }
 
+  async function updateProfile(name, email, password) {
+    const payload = {};
+    if (name) payload.name = name;
+    if (email) payload.email = email;
+    if (password) payload.password = password;
+
+    const { data } = await api.patch("/auth/profile", payload);
+    localStorage.setItem("user", JSON.stringify(data.user));
+    setUser(data.user);
+    return data;
+  }
+
   function logout() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
@@ -30,7 +42,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout }}>
+    <AuthContext.Provider value={{ user, login, register, logout, updateProfile }}>
       {children}
     </AuthContext.Provider>
   );
