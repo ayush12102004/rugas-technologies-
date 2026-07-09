@@ -128,4 +128,5 @@ Runs on `http://localhost:5173`
 ## 👤 Author
 
 **Arbab**
+
 Assignment submission for Rugas Technologies — July 2026
