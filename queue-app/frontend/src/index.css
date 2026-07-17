@@ -2,6 +2,115 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-gray-50 text-gray-900;
+@layer base {
+  body {
+    @apply bg-[#030712] text-slate-100 font-sans antialiased min-h-screen relative overflow-x-hidden selection:bg-violet-500/30 selection:text-violet-200;
+  }
+}
+
+/* Ambient glow blobs */
+.ambient-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.03) 50%, rgba(0, 0, 0, 0) 100%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glassmorphism helpers with sharp corners */
+.glass-card {
+  @apply backdrop-blur-xl bg-slate-900/40 border border-slate-800/80 shadow-2xl rounded-none transition-all duration-300;
+}
+
+.glass-card:hover {
+  @apply border-slate-700/60 shadow-indigo-500/5;
+}
+
+.glass-panel {
+  @apply backdrop-blur-md bg-slate-950/60 border border-slate-900/80 shadow-lg rounded-none;
+}
+
+.glass-input {
+  @apply bg-slate-900/50 border border-slate-800 text-slate-100 placeholder-slate-500 rounded-none px-4 py-2.5 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 outline-none transition-all duration-200 text-sm;
+}
+
+/* Premium gradient titles */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-100 to-violet-300;
+}
+
+.gradient-accent {
+  @apply bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 text-white shadow-lg hover:shadow-indigo-500/20 active:scale-[0.98] transition-all duration-200 rounded-none;
+}
+
+/* Custom Sleek Scrollbar - Square corners */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.4);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* Glow ring animations for Now Serving - Double square border glow */
+@keyframes pulse-emerald-square {
+  0%, 100% {
+    box-shadow: 0 0 0 0px rgba(16, 185, 129, 0.3);
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px 2px rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.6);
+  }
+}
+
+.animate-pulse-emerald-square {
+  animation: pulse-emerald-square 3s infinite;
+}
+
+/* Top line loading progress bar */
+@keyframes loading-progress {
+  0% {
+    width: 0%;
+    left: 0%;
+  }
+  50% {
+    width: 70%;
+    left: 15%;
+  }
+  100% {
+    width: 100%;
+    left: 100%;
+  }
+}
+
+.animate-loading-progress {
+  animation: loading-progress 1.5s infinite linear;
+}
+
+/* Skeleton loading frames */
+@keyframes skeleton-glow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-skeleton-glow {
+  animation: skeleton-glow 1.5s infinite ease-in-out;
 }

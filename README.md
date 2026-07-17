@@ -1,132 +1,108 @@
-# 🎫 Queue Management System
+# 🚀 FluxQ — Real-time Queue Orchestration & Telemetry System
 
-A full-stack queue management application built for the Rugas Technologies assignment. Managers can log in, create queues, add tokens (people), reorder and serve them, and track wait-time analytics — all from a clean dashboard.
+**FluxQ** is a premium, full-stack queue orchestration and telemetry application built with the MERN stack. Designed with a dark glassmorphic dashboard interface, FluxQ enables administrators to manage waiting sequences fluidly with animations, track live checkout metrics, and inspect daily volume trends.
 
-**🔗 Live App:** [rugas-techonologies.vercel.app](https://rugas-techonologies.vercel.app)
-**🔗 Backend API:** [queue-app-backend-6ljj.onrender.com/api](https://queue-app-backend-6ljj.onrender.com/api)
-
-> ⚠️ The backend is hosted on Render's free tier, which spins down after inactivity. The first request after idle time may take 30–50 seconds to respond — please allow it to load.
+**🔗 Live App:** [fluxq.vercel.app](https://your-app.vercel.app) *(Replace with your deployed URL)*  
+**🔗 Backend API:** [fluxq-api.onrender.com/api](https://your-backend.onrender.com/api) *(Replace with your deployed URL)*
 
 ---
 
-## ✨ Features
+## ✨ System Features
 
-- 🔐 **Manager authentication** — register and log in with JWT-based sessions
-- 📋 **Queue creation** — create multiple named queues
-- ➕ **Add tokens** — add new people into a queue
-- 👀 **Live queue view** — see everyone currently waiting, in order
-- ↕️ **Reorder tokens** — move any token up or down in the queue
-- ✅ **Serve token** — assign the token at the top of the queue with one click
-- ❌ **Cancel token** — remove a token from the queue at any point
-- 📊 **Analytics dashboard** — average wait time, served/cancelled/waiting counts, and daily join trends
+- 🔐 **Manager Authentication**: High-security session tracking using JWT (JSON Web Tokens) and secure password hashing via `bcryptjs`.
+- 📊 **Flow Analytics**: Live telemetry tracking average wait duration, checkout counts, cancellation rates, and daily volume trends.
+- 📺 **Now Serving Desk**: A high-visibility focus card displaying the current active ticket in real-time, complete with complete/cancel triggers.
+- ↕️ **Sequence Manipulation**: Fluid position adjustments (move up/down) using spring animations to reorder waitlists.
+- 🔍 **Dashboard Filtering**: Fast client-side search indexing to filter active flow queues instantly.
+- 🍂 **MongoDB Portability**: Pre-engineered to easily switch to a dedicated MongoDB Atlas database cluster.
 
 ---
 
-## 🖥️ Screenshots
+## 🛠️ Technology Architecture
 
-| Queue View | Dashboard |
-|---|---|
-| _add screenshot_ | _add screenshot_ |
-
-> Replace the placeholders above with actual screenshots from `/screenshots` before submitting.
+* **Frontend**: React 18, Vite, Tailwind CSS, Framer Motion, Axios, Recharts, React Router v6
+* **Backend**: Node.js, Express, MongoDB (Mongoose ODM), JWT Authentication, Cors
+* **Hosting**: Vercel (Frontend SPA Routing), Render (Backend Node web service), MongoDB Atlas (Database)
 
 ---
 
-## 🛠️ Tech Stack
-
-**Frontend:** React 18, Vite, Tailwind CSS, React Router, Axios, Recharts
-**Backend:** Node.js, Express, MongoDB (Mongoose), JWT, bcryptjs
-**Deployment:** Vercel (frontend), Render (backend), MongoDB Atlas (database)
-
----
-
-## 📁 Project Structure
+## 📁 System Blueprint
 
 ```
-queue-app/
+fluxq/
+├── MONGO_GUIDE.md       # Step-by-step database migration guide
 ├── backend/
 │   ├── src/
-│   │   ├── config/          # DB connection
-│   │   ├── controllers/     # Route handlers
-│   │   ├── middleware/      # Auth guard, error handler
-│   │   ├── models/          # Mongoose schemas (User, Queue, Token)
-│   │   ├── routes/          # API route definitions
-│   │   └── services/        # Business logic (analytics, token ordering)
-│   └── server.js
+│   │   ├── config/      # DB connect interface
+│   │   ├── controllers/ # Express route handles
+│   │   ├── middleware/  # Auth guards and error handlers
+│   │   ├── models/      # Mongoose schemas (User, Queue, Token)
+│   │   ├── routes/      # REST API route end-points
+│   │   └── services/    # Queue operations logic
+│   └── server.js        # Server bootloader
 └── frontend/
+    ├── index.html       # HTML entry & Google fonts
     ├── src/
-    │   ├── api/              # Axios client
-    │   ├── components/       # Reusable UI components + charts
-    │   ├── context/          # Auth context
-    │   └── pages/            # Login, Register, Queues, Queue Detail, Dashboard
-    └── vercel.json           # SPA rewrite config
+    │   ├── api/         # Axios interceptor setups
+    │   ├── components/  # Navbars, form controls, and Recharts widgets
+    │   ├── context/     # Auth Context Provider
+    │   ├── pages/       # Login, Register, Queues, QueueDetail, Dashboard
+    │   └── index.css    # Global stylesheet & glassmorphic utilities
+    └── vercel.json      # Single Page App rewrite router rules
 ```
 
 ---
 
-## 🔌 API Reference
+## 🔌 API Reference Blueprint
 
-| Endpoint | Method | Description |
-|---|---|---|
-| `/api/auth/register` | POST | Create a new manager account |
-| `/api/auth/login` | POST | Authenticate and receive a JWT |
-| `/api/queues` | GET / POST | List manager's queues / create a new queue |
-| `/api/queues/:queueId/tokens` | GET / POST | List tokens in a queue / add a new token |
-| `/api/tokens/:id/move` | PATCH | Move a token up or down in the queue |
-| `/api/tokens/:id/serve` | PATCH | Mark the top token as served |
-| `/api/tokens/:id/cancel` | PATCH | Cancel a token |
-| `/api/analytics` | GET | Aggregate wait time and queue trend data |
+| Route | Method | Description | Guarded |
+|---|---|---|---|
+| `/api/auth/register` | `POST` | Register a new administrator profile | No |
+| `/api/auth/login` | `POST` | Authenticate credentials and get JWT session | No |
+| `/api/auth/profile` | `PATCH` | Update profile names, email, or passwords | Yes |
+| `/api/queues` | `GET` | Fetch manager's active flow queues | Yes |
+| `/api/queues` | `POST` | Initialize a new flow queue environment | Yes |
+| `/api/queues/:id` | `GET` | Fetch queue detail and waitlist sequence | Yes |
+| `/api/queues/:id/tokens` | `POST` | Add a new ticket label into a queue waitlist | Yes |
+| `/api/tokens/:id/move` | `PATCH` | Shift a token's position up or down the line | Yes |
+| `/api/tokens/:id/serve` | `PATCH` | Resolve active ticket as served | Yes |
+| `/api/tokens/:id/cancel` | `PATCH` | Cancel/purge ticket from the flow line | Yes |
+| `/api/analytics/:id` | `GET` | Fetch average durations and join volume metrics | Yes |
 
 ---
 
-## 🚀 Running Locally
+## 🚀 Local Deployment Setup
 
-### Prerequisites
-- Node.js 18+
-- A MongoDB connection string (local or [Atlas](https://www.mongodb.com/atlas))
+### 1. Database Setup
+Ensure you have access to a MongoDB instance. Follow the detailed steps in [MONGO_GUIDE.md](file:///e:/queuemanagement/RUGAS_TECHONOLOGIES/MONGO_GUIDE.md) to set up a dedicated Atlas Cluster.
 
-### Backend
-
+### 2. Booting the Backend
 ```bash
-cd queue-app/backend
+cd backend
 npm install
 cp .env.example .env
-# fill in MONGO_URI, JWT_SECRET, CLIENT_URL in .env
-npm start
-```
-Runs on `http://localhost:5000`
-
-### Frontend
-
-```bash
-cd queue-app/frontend
-npm install
-cp .env.example .env
-# set VITE_API_URL=http://localhost:5000/api
+# Fill in MONGO_URI, JWT_SECRET, CLIENT_URL
 npm run dev
 ```
-Runs on `http://localhost:5173`
+Server boots at `http://localhost:5000`
+
+### 3. Booting the Frontend
+```bash
+cd ../frontend
+npm install
+cp .env.example .env
+# Set VITE_API_URL=http://localhost:5000/api
+npm run dev
+```
+Client boots at `http://localhost:5173`
 
 ---
 
-## ☁️ Deployment
+## 🍃 Shifting Database Clusters
 
-- **Backend** is deployed on [Render](https://render.com) as a Node web service, with `MONGO_URI`, `JWT_SECRET`, and `CLIENT_URL` set as environment variables.
-- **Frontend** is deployed on [Vercel](https://vercel.com) with Root Directory set to `queue-app/frontend` and `VITE_API_URL` pointing at the Render backend's `/api` path. A `vercel.json` rewrite rule ensures client-side routes resolve correctly on direct load/refresh.
-
----
-
-## 🔮 Future Improvements
-
-- Code-split the frontend bundle for faster initial load
-- Add password-reset flow
-- Real-time updates via WebSockets instead of manual refresh
-- Multi-manager / role-based access per organization
+To point the application to your custom database, please refer to the detailed instructions in [MONGO_GUIDE.md](file:///e:/queuemanagement/RUGAS_TECHONOLOGIES/MONGO_GUIDE.md).
 
 ---
 
-## 👤 Author
-
-**Arbab**
-
-Assignment submission for Rugas Technologies — July 2026
+## 👤 License & Ownership
+Created as an independent queue telemetry architecture project. Engineered for fluid workflows.

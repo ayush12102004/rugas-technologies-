@@ -11,14 +11,15 @@ export default function AddTokenForm({ onAdd }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 mb-6">
+    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5 mb-8">
       <input
         value={label}
         onChange={(e) => setLabel(e.target.value)}
-        placeholder="Person / token name (e.g. John D.)"
-        className="flex-1 border border-gray-300 rounded-none px-3 py-2 focus:ring-1 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all duration-200 text-sm"
+        placeholder="Enter person / ticket label (e.g. John D.)"
+        className="flex-1 glass-input focus:ring-indigo-500/20 rounded-none"
+        required
       />
-      <button className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white px-4 py-2.5 sm:py-2 rounded-none transition-colors duration-200 font-medium text-sm whitespace-nowrap">
+      <button className="px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 text-white rounded-none font-bold text-sm shadow-md hover:shadow-indigo-500/10 active:scale-[0.98] transition-all whitespace-nowrap focus:outline-none">
         Add to Queue
       </button>
     </form>
