@@ -84,7 +84,7 @@ export default function Navbar() {
               </svg>
             </div>
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-300 via-indigo-100 to-violet-200">
-              FluxQ
+              Rugas Technologies
             </span>
           </Link>
 

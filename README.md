@@ -1,9 +1,9 @@
-# 🚀 FluxQ — Real-time Queue Orchestration & Telemetry System
+# 🚀 Rugas Technologies — Queue Orchestration & Telemetry System
 
-**FluxQ** is a premium, full-stack queue orchestration and telemetry application built with the MERN stack. Designed with a dark glassmorphic dashboard interface, FluxQ enables administrators to manage waiting sequences fluidly with animations, track live checkout metrics, and inspect daily volume trends.
+**Rugas Technologies Queue System** is a premium, full-stack queue orchestration and telemetry application built with the MERN stack. Designed with a dark glassmorphic dashboard interface, it enables administrators to manage waiting sequences fluidly with animations, track live checkout metrics, and inspect daily volume trends.
 
-**🔗 Live App:** [fluxq.vercel.app](https://your-app.vercel.app) *(Replace with your deployed URL)*  
-**🔗 Backend API:** [fluxq-api.onrender.com/api](https://your-backend.onrender.com/api) *(Replace with your deployed URL)*
+**🔗 Live App:** [rugas-technologies.vercel.app](https://your-app.vercel.app) *(Replace with your deployed URL)*  
+**🔗 Backend API:** [rugas-technologies-api.onrender.com/api](https://your-backend.onrender.com/api) *(Replace with your deployed URL)*
 
 ---
 
@@ -29,8 +29,7 @@
 ## 📁 System Blueprint
 
 ```
-fluxq/
-├── MONGO_GUIDE.md       # Step-by-step database migration guide
+rugas-technologies/
 ├── backend/
 │   ├── src/
 │   │   ├── config/      # DB connect interface
@@ -74,7 +73,7 @@ fluxq/
 ## 🚀 Local Deployment Setup
 
 ### 1. Database Setup
-Ensure you have access to a MongoDB instance. Follow the detailed steps in [MONGO_GUIDE.md](file:///e:/queuemanagement/RUGAS_TECHONOLOGIES/MONGO_GUIDE.md) to set up a dedicated Atlas Cluster.
+Ensure you have access to a MongoDB instance (local or Atlas Cluster) and configure the connection string in your `.env` configuration file.
 
 ### 2. Booting the Backend
 ```bash
@@ -98,11 +97,7 @@ Client boots at `http://localhost:5173`
 
 ---
 
-## 🍃 Shifting Database Clusters
 
-To point the application to your custom database, please refer to the detailed instructions in [MONGO_GUIDE.md](file:///e:/queuemanagement/RUGAS_TECHONOLOGIES/MONGO_GUIDE.md).
-
----
 
 ## 👤 License & Ownership
 Created as an independent queue telemetry architecture project. Engineered for fluid workflows.

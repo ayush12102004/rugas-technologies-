@@ -44,7 +44,7 @@ export default function RegisterPage() {
             </svg>
           </div>
           <span className="text-xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-300 via-indigo-100 to-violet-200">
-            FluxQ
+            Rugas Technologies
           </span>
         </div>
 
@@ -87,7 +87,7 @@ export default function RegisterPage() {
 
         {/* Footer */}
         <div className="text-xs text-slate-600 font-medium">
-          FluxQ Workspace &copy; {new Date().getFullYear()}. Optimized for professional interviews.
+          Rugas Technologies Workspace &copy; {new Date().getFullYear()}.
         </div>
       </div>
 
@@ -103,7 +103,7 @@ export default function RegisterPage() {
               </svg>
             </div>
             <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-300 to-violet-200">
-              FluxQ
+              Rugas Technologies
             </span>
           </div>
 
